@@ -217,10 +217,30 @@
 		    <groupId>software.amazon.awssdk</groupId>
 		    <artifactId>dynamodb</artifactId>
 		    <version>2.37.3</version>
+		    <exclusions>
+		        <!-- Lucee's Maven resolver does not honour BOM-managed versions, so
+		             netty-handler 4.1.x fails with "No version defined for
+		             dependency [io.netty:netty-tcnative]". The Apache client avoids Netty. -->
+		        <exclusion>
+		            <groupId>software.amazon.awssdk</groupId>
+		            <artifactId>netty-nio-client</artifactId>
+		        </exclusion>
+		    </exclusions>
 		</dependency>
 		<dependency>
 		    <groupId>software.amazon.awssdk</groupId>
 		    <artifactId>dynamodb-enhanced</artifactId>
+		    <version>2.37.3</version>
+		    <exclusions>
+		        <exclusion>
+		            <groupId>software.amazon.awssdk</groupId>
+		            <artifactId>netty-nio-client</artifactId>
+		        </exclusion>
+		    </exclusions>
+		</dependency>
+		<dependency>
+		    <groupId>software.amazon.awssdk</groupId>
+		    <artifactId>apache-client</artifactId>
 		    <version>2.37.3</version>
 		</dependency>
 		<dependency>
