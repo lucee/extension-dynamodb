@@ -11,8 +11,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.build.timestamp.format>yyyy-MM-dd HH:mm:ss</maven.build.timestamp.format>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
+        <maven.compiler.release>11</maven.compiler.release>
         <id>E0ACA85A-22DB-48FF-B2D6CD89D5D1709F</id>
         <image>https://raw.githubusercontent.com/lucee/extension-dynamodb/main/source/images/logo.png</image>
         <buildDate>${maven.build.timestamp}</buildDate>
