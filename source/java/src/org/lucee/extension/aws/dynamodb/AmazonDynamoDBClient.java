@@ -10,6 +10,7 @@ import lucee.commons.io.log.Log;
 import lucee.loader.util.Util;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
+import software.amazon.awssdk.http.apache.ApacheHttpClient;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClientBuilder;
@@ -86,6 +87,10 @@ public class AmazonDynamoDBClient {
 
 		// Set credentials
 		builder.credentialsProvider(StaticCredentialsProvider.create(AwsBasicCredentials.create(accessKeyId, secretAccessKey)));
+
+		// Use the Apache HTTP client so the extension does not pull in Netty
+		// (Lucee's Maven resolver cannot resolve netty-tcnative's BOM-managed version).
+		builder.httpClientBuilder(ApacheHttpClient.builder());
 
 		// Set region with fallback
 		String effectiveRegion = !Util.isEmpty(region, true) ? region.trim() : "us-east-1";
